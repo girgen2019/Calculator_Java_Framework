@@ -1,0 +1,33 @@
+package com.aqacalc.pages.calculatorForm;
+
+import com.codeborne.selenide.SelenideElement;
+
+import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.Selenide.$;
+
+public class CalculatorForm {
+
+    private final SelenideElement textInput = $("#input");
+    private final SelenideElement priceNoPyroUSD = $("#output").$(".price-card__usd");
+
+    public CalculatorForm shouldBeVisible() {
+        textInput.shouldBe(visible);
+        return this;
+    }
+
+    public CalculatorForm shouldHaveText(String input) {
+        textInput.shouldHave(value(input));
+        return this;
+    }
+
+    public CalculatorForm typeText(String inputValue) {
+        textInput.setValue(inputValue);
+        return this;
+    }
+
+    public CalculatorForm shouldShowPrice(){
+        priceNoPyroUSD.shouldHave(text("USD"));
+        return this;
+    }
+
+}
