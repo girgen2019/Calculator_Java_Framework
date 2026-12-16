@@ -11,6 +11,7 @@ public class CalculatorForm {
     private final SelenideElement priceNoPyroUSD = $("#output").$(".price-card__usd");
     private final SelenideElement robinsonToggleIsEnable = $("#robinson");
     private final SelenideElement robinsonToggleTrack = robinsonToggleIsEnable.closest("label");
+    private final SelenideElement emptyState = $("#output").$(".result__empty");
 
     public CalculatorForm shouldBeVisible() {
         textInput.shouldBe(visible);
@@ -50,4 +51,9 @@ public class CalculatorForm {
         return this;
     }
 
+    public CalculatorForm shouldShowEmptyState() {
+        emptyState.shouldHave(text("Type an inscription to see the price"));
+        priceNoPyroUSD.shouldNotBe(visible);
+        return this;
+    }
 }

@@ -46,4 +46,17 @@ public class SmokeUiTest extends BaseTest {
         mainPage.getCalculatorForm().setRobinsonClub(false).setRobinsonClub(true).shouldHaveRobinsonClubOn();
     }
 
+    @Test
+    @DisplayName("Visible empty state when the page loaded")
+    void shouldHaveEmptyStateAtLoaded(){
+        mainPage.getCalculatorForm().shouldShowEmptyState();
+    }
+
+    @Test
+    @DisplayName("Empty state after deleting input")
+    void shouldHaveEmptyStateAfterDeleting(){
+        mainPage.getCalculatorForm().typeText("TestTestTest").shouldShowPrice().typeText(" ").shouldShowEmptyState();
+    }
+
+
 }
