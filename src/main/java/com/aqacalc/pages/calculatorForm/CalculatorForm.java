@@ -45,4 +45,9 @@ public class CalculatorForm {
         return this;
     }
 
+    public CalculatorForm shouldHaveRobinsonClubOn() {
+        robinsonToggleIsEnable.shouldBe(checked);
+        return this;
+    }
+
 }

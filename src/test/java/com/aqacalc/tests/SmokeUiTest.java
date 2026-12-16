@@ -31,7 +31,7 @@ public class SmokeUiTest extends BaseTest {
     @Test
     @DisplayName("Enable robinson toggle")
     void shouldCheckEnableRobinsonToggle(){
-        mainPage.getCalculatorForm().setRobinsonClub(true);
+        mainPage.getCalculatorForm().setRobinsonClub(true).shouldHaveRobinsonClubOn();
     }
 
     @Test
@@ -40,5 +40,10 @@ public class SmokeUiTest extends BaseTest {
         mainPage.getCalculatorForm().setRobinsonClub(false).shouldHaveRobinsonClubOff();
     }
 
+    @Test
+    @DisplayName("Toggle Robinson club able to switch state")
+    void shouldHaveRobinsonClubOnOff (){
+        mainPage.getCalculatorForm().setRobinsonClub(false).setRobinsonClub(true).shouldHaveRobinsonClubOn();
+    }
 
 }
