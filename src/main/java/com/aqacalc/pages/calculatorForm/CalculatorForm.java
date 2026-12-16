@@ -9,6 +9,8 @@ public class CalculatorForm {
 
     private final SelenideElement textInput = $("#input");
     private final SelenideElement priceNoPyroUSD = $("#output").$(".price-card__usd");
+    private final SelenideElement robinsonToggleIsEnable = $("#robinson");
+    private final SelenideElement robinsonToggleTrack = robinsonToggleIsEnable.closest("label");
 
     public CalculatorForm shouldBeVisible() {
         textInput.shouldBe(visible);
@@ -27,6 +29,14 @@ public class CalculatorForm {
 
     public CalculatorForm shouldShowPrice(){
         priceNoPyroUSD.shouldHave(text("USD"));
+        return this;
+    }
+
+    public CalculatorForm setRobinsonClub (boolean enabled){
+        boolean isOn = robinsonToggleIsEnable.isSelected();
+        if( isOn != enabled){
+            robinsonToggleTrack.click();
+        }
         return this;
     }
 

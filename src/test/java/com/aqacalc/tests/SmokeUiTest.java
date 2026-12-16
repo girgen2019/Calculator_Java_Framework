@@ -1,6 +1,7 @@
 package com.aqacalc.tests;
 
 import com.aqacalc.BaseTest;
+import com.codeborne.selenide.Selenide;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -8,13 +9,13 @@ import org.junit.jupiter.api.Test;
 public class SmokeUiTest extends BaseTest {
 
     @Test
-    @DisplayName("Открытие главной страницы приложения")
+    @DisplayName("Open main page app")
     void shouldOpenMainPageTest() {
         mainPage.shouldBeLoaded();
     }
 
     @Test
-    @DisplayName("Ввод текста в инпут")
+    @DisplayName("Type the text in input")
     void shouldTypeTextInInput() {
         mainPage.getCalculatorForm()
                 .typeText("Hello")
@@ -22,10 +23,16 @@ public class SmokeUiTest extends BaseTest {
     }
 
     @Test
-    @DisplayName("Отображается USD")
+    @DisplayName("Showed USD")
     void shouldShowLabelUSD() {
         mainPage.getCalculatorForm().typeText("Test").shouldShowPrice();
     }
 
+    @Test
+    @DisplayName("Enable robinson toggle")
+    void shouldCheckEnableRobinsonToggle(){
+        mainPage.getCalculatorForm().setRobinsonClub(false);
+
+    }
 
 }
