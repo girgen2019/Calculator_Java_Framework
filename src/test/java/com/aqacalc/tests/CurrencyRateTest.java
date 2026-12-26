@@ -6,10 +6,11 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 public class CurrencyRateTest extends BaseTest {
+    private final NbrbClient nbrbClient = new NbrbClient();
+
     @Test
     @DisplayName("Rate date in header matches NBRB API")
     void shouldShowRateDateFromApi() {
-        NbrbClient nbrbClient = new NbrbClient();
         var apiDate = nbrbClient.getUsdRateDate();
         mainPage.getHeaderOfCalculator().shouldHaveRateDate(apiDate);
     }
