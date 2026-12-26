@@ -9,8 +9,8 @@ public class CalculatorForm {
 
     private final SelenideElement textInput = $("#input");
     private final SelenideElement priceNoPyroUSD = $("#output").$(".price-card__usd");
-    private final SelenideElement robinsonToggleIsEnable = $("#robinson");
-    private final SelenideElement robinsonToggleTrack = robinsonToggleIsEnable.closest("label");
+    private final SelenideElement robinsonCheckbox = $("#robinson");
+    private final SelenideElement robinsonLabel = robinsonCheckbox.closest("label");
     private final SelenideElement emptyState = $("#output").$(".result__empty");
 
     public CalculatorForm shouldBeVisible() {
@@ -34,20 +34,20 @@ public class CalculatorForm {
     }
 
     public CalculatorForm setRobinsonClub (boolean enabled){
-        boolean isOn = robinsonToggleIsEnable.isSelected();
+        boolean isOn = robinsonCheckbox.isSelected();
         if( isOn != enabled){
-            robinsonToggleTrack.click();
+            robinsonLabel.click();
         }
         return this;
     }
 
     public CalculatorForm shouldHaveRobinsonClubOff() {
-        robinsonToggleIsEnable.shouldNotBe(checked);
+        robinsonCheckbox.shouldNotBe(checked);
         return this;
     }
 
     public CalculatorForm shouldHaveRobinsonClubOn() {
-        robinsonToggleIsEnable.shouldBe(checked);
+        robinsonCheckbox.shouldBe(checked);
         return this;
     }
 
