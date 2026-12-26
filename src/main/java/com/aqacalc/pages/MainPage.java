@@ -6,6 +6,7 @@ import com.codeborne.selenide.Selenide;
 public class MainPage {
 
     private final CalculatorForm calculatorForm = new CalculatorForm();
+    private final Header header = new Header();
 
     public MainPage open() {
         Selenide.open("/");
@@ -19,5 +20,9 @@ public class MainPage {
 
     public CalculatorForm getCalculatorForm(){
         return calculatorForm;
+    }
+
+    public Header getHeaderOfCalculator(){
+        return header;
     }
 }
