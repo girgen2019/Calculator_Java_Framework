@@ -14,4 +14,6 @@ public class CurrencyRateTest extends BaseTest {
         var apiDate = nbrbClient.getUsdRateDate();
         mainPage.getHeaderOfCalculator().shouldHaveRateDate(apiDate);
     }
+
+
 }

@@ -7,9 +7,15 @@ import static com.codeborne.selenide.Selenide.$;
 
 public class Header {
     private final SelenideElement rateDate = $("#rate").$(".rate__date");
+    private final SelenideElement weatherDate = $("#weatherDate");
 
     public Header shouldHaveRateDate(String dateOfRate){
         rateDate.shouldHave(text(dateOfRate));
+        return this;
+    }
+
+    public Header shouldHaveWeatherDate(String dateOfWeather){
+        weatherDate.shouldHave(text(dateOfWeather));
         return this;
     }
 
