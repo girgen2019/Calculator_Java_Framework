@@ -1,14 +1,14 @@
 package com.aqacalc.api;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
 import static io.restassured.RestAssured.given;
 
 public class WeatherClient {
 
-    public String getWeatherDate(){
-        LocalDateTime date;
+    public String getWeatherDate() {
+        LocalDate date;
         String siteDate;
         String rawDate = given()
                 .when()
@@ -17,8 +17,8 @@ public class WeatherClient {
                 .statusCode(200)
                 .extract()
                 .path("daily.time[0]");
-        date = LocalDateTime.parse(rawDate);
-        siteDate = date.format(DateTimeFormatter.ofPattern("dd-MM-uuuu"));
+        date = LocalDate.parse(rawDate);
+        siteDate = date.format(DateTimeFormatter.ofPattern("dd.MM.uuuu"));
         return siteDate;
     }
 }
