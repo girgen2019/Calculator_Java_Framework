@@ -5,7 +5,7 @@ import com.aqacalc.api.WeatherClient;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-public class WeatherInfoUI extends BaseTest {
+public class WeatherInfoTest extends BaseTest {
     private final WeatherClient weatherClient = new WeatherClient();
     @Test
     @DisplayName("Get weather date")
